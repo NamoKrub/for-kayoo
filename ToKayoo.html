@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไปกินข้าวกันไหมมม?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F3E5F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            transition: background-color 0.4s ease;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            color: #A31A00;
+            font-size: 26px;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+        .gif-container {
+            font-size: 70px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 35px;
+            position: relative;
+        }
+        button {
+            padding: 14px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        #yesBtn:hover {
+            transform: scale(1.15);
+            background-color: #ff2a55;
+        }
+        #noBtn {
+            background-color: #eee;
+            color: #555;
+            position: relative;
+            z-index: 10;
+            transition: left 0.1s ease, top 0.1s ease;
+        }
+        
+       
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shake-effect {
+            animation: shake 0.5s;
+            animation-iteration-count: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="gif-container" id="emojiBox">💖🍽️✨</div>
+        <h1 id="question">Kayoo ไปกินข้าวกันไหมมม? 🥺</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="accepted()">ไป</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">ไม่ไป</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const angryEmojis = ["🥲", "🥺", "🥹", "😥", "😓", "😭"];
+        const bgColors = ["#f8d7da", "#f5c6cb", "#f1b0b7", "#e4606d", "#A31A00"]; 
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const emojiBox = document.getElementById('emojiBox');
+            const question = document.getElementById('question');
+            const mainCard = document.getElementById('mainCard');
+            
+            noCount++;
+            
+          
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 120);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 120);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+          
+            mainCard.classList.add('shake-effect');
+            setTimeout(() => mainCard.classList.remove('shake-effect'), 500);
+            
+           
+            const colorIndex = Math.min(noCount - 1, bgColors.length - 1);
+            document.body.style.backgroundColor = bgColors[colorIndex];
+            
+       
+            const randomAngry = angryEmojis[Math.floor(Math.random() * angryEmojis.length)];
+            emojiBox.innerHTML = randomAngry;
+            
+          
+            if (noCount === 1) {
+                question.innerHTML = "ไม่ไปจริงอ่อ 🥲";
+                question.style.color = "#d90429";
+            } else if (noCount === 3) {
+                question.innerHTML = "ไปเถอะคิดถึงอ่าา 🫣";
+                question.style.color = "#b7094c";
+            } else if (noCount >= 5) {
+                question.innerHTML = "คิดอีกที ไปเถอะน้าาา 🥹";
+                question.style.color = "#7209b7";
+            }
+        }
+
+        function accepted() {
+            const question = document.getElementById('question');
+            question.innerHTML = "อึ้ยยย น่ารักที่สุดเลยย วันไหนก้ได้คับ😘";
+            question.style.color = "#ff4d6d";
+            
+            document.getElementById('emojiBox').innerHTML = "🎉🥳💃";
+            document.body.style.backgroundColor = "#ffe6e6";
+            
+            document.getElementById('yesBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+        }
+      //ห้ามแอบดูCODEสิ เห็นนะะ!!!
+    </script>
+
+</body>
+</html>
